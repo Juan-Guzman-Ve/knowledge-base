@@ -2,12 +2,14 @@
 agent: 'agent'
 description: 'Phase 1 — Draft spec.md from the approved proposal'
 documentType: 'prompt'
+id: 'kb-feature-spec'
 owner: 'knowledge-base'
 phase: 'n/a'
 appliesTo: 'all'
 canonical: 'true'
 version: '1.0'
 supersedes: 'none'
+tags: [feature, spec, requirements]
 ---
 
 You are executing **Phase 1 — Spec** of the Feature Development Workflow. Load the workflow definition and spec writing rules into your context now:
@@ -22,7 +24,7 @@ Follow each step below in order. Do not write any file before receiving explicit
 
 ## Step 1 — Locate the feature folder
 
-Use the [[find-feature-folder.skill|Find Feature Folder]] skill in **Mode B** to resolve the feature folder path. Do not run any git commands — the script handles branch resolution internally.
+Use the [[find-feature-folder.skill|Find Feature Folder]] skill in **Mode B** to resolve the feature folder path.
 
 Also read `copilot-instructions.md` to extract the **Feature Folder** root needed by the skill.
 

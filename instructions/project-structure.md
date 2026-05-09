@@ -1,11 +1,13 @@
 ---
 documentType: 'instruction'
+id: 'project-structure'
 owner: 'knowledge-base'
 phase: 'n/a'
 appliesTo: 'all'
 canonical: 'true'
 version: '1.0'
 supersedes: 'none'
+tags: [structure, folders, copilot-instructions, repo]
 ---
 # Project Structure
 

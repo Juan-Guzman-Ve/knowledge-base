@@ -9,7 +9,7 @@ function Get-DocType([string]$relativePath) {
     if ($relativePath -match "^agents/") { return "agent" }
     if ($relativePath -match "^prompts/") { return "prompt" }
     if ($relativePath -match "^skills/") { return "skill" }
-    if ($relativePath -match "^guides/") { return "guide" }
+    if ($relativePath -match "^docs/") { return "guide" }
     if ($relativePath -match "^applications/") { return "application" }
     return "note"
 }
@@ -22,14 +22,27 @@ foreach ($file in $files) {
     $docType = Get-DocType $relative
     $canonical = "true"
 
+    # Derive stable id from filename stem, stripping known type suffixes
+    $stem = [System.IO.Path]::GetFileNameWithoutExtension($file.Name)
+    $stem = $stem -replace '\.skill$', ''
+    $stem = $stem -replace '\.prompt$', ''
+    $stem = $stem -replace '\.agent$', ''
+    if ($stem -eq 'index') {
+        $folder = Split-Path (Split-Path $relative -Parent) -Leaf
+        if ([string]::IsNullOrEmpty($folder) -or $folder -eq '.') { $folder = 'knowledge-base' }
+        $stem = "$folder-index"
+    }
+    $id = $stem
+
     $meta = [ordered]@{
         documentType = $docType
-        owner = "knowledge-base"
-        phase = "n/a"
-        appliesTo = "all"
-        canonical = $canonical
-        version = "1.0"
-        supersedes = "none"
+        id           = $id
+        owner        = "knowledge-base"
+        phase        = "n/a"
+        appliesTo    = "all"
+        canonical    = $canonical
+        version      = "1.0"
+        supersedes   = "none"
     }
 
     $raw = Get-Content -Path $full -Raw
@@ -66,12 +79,14 @@ foreach ($file in $files) {
         $frontmatter = @(
             "---",
             "documentType: '$docType'",
+            "id: '$id'",
             "owner: 'knowledge-base'",
             "phase: 'n/a'",
             "appliesTo: 'all'",
             "canonical: '$canonical'",
             "version: '1.0'",
             "supersedes: 'none'",
+            "tags: []",
             "---",
             ""
         ) -join "`n"

@@ -1,11 +1,13 @@
 ---
 documentType: 'skill'
+id: 'find-feature-folder'
 owner: 'knowledge-base'
 phase: 'n/a'
 appliesTo: 'all'
 canonical: 'true'
 version: '1.0'
 supersedes: 'none'
+tags: [feature, folder, path, resolution]
 ---
 # Skill — Find Feature Folder
 

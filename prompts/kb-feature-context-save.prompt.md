@@ -2,12 +2,14 @@
 agent: 'agent'
 description: 'Compress and persist the current feature context to context/latest.md'
 documentType: 'prompt'
+id: 'kb-feature-context-save'
 owner: 'knowledge-base'
 phase: 'n/a'
 appliesTo: 'all'
 canonical: 'true'
 version: '1.0'
 supersedes: 'none'
+tags: [context, save, compression, session]
 ---
 
 You are compressing the current working context for this feature session. Load the full compression instructions now:
@@ -20,7 +22,7 @@ Follow each step below in order.
 
 ## Step 1 — Locate the feature folder
 
-Use the [[find-feature-folder.skill|Find Feature Folder]] skill in **Mode B** to resolve the feature folder path. Do not run any git commands — the script handles branch resolution internally.
+Use the [[find-feature-folder.skill|Find Feature Folder]] skill in **Mode B** to resolve the feature folder path.
 
 Also read `copilot-instructions.md` to extract the **Feature Folder** root needed by the skill.
 

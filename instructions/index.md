@@ -1,11 +1,13 @@
 ---
 documentType: 'instruction'
+id: 'instructions-index'
 owner: 'knowledge-base'
 phase: 'n/a'
 appliesTo: 'all'
 canonical: 'true'
 version: '1.0'
 supersedes: 'none'
+tags: [instructions, index]
 ---
 # Instructions Index
 
@@ -94,13 +96,6 @@ Rules for drafting `spec.md`. Defines the hard behavioral boundary (no technical
 
 ---
 
-### [[eod-instructions|EOD Summary Instructions]]
-Rules for producing an end-of-day progress summary. Defines format (`[eod]` tag + plain text bullet list), tone rules (no marketing, no outcome justification), and what to include or exclude. Output is plain text for direct paste into Azure DevOps discussions.
-
-> **Executable form:** use the `/kb-eod` prompt in VS Code Copilot Chat to generate a summary directly.
-
----
-
 ### [[document-governance|Document Governance]]
 Rules for keeping the knowledge base consistent and searchable. Defines authority order, metadata requirements, prompt-vs-instruction duplication policy, link style, and change-log footer convention.
 
@@ -122,7 +117,7 @@ Rules for keeping the knowledge base consistent and searchable. Defines authorit
 | Compressing feature context             | `/kb-feature-context-save` prompt, context-compression              |
 | Writing a spec                                  | `/kb-feature-spec` prompt, spec-writing, feature-workflow        |
 | Implementing a new feature              | `/kb-feature-start` prompt, feature-workflow, design-patterns, coding-style |
-| Writing an EOD summary                          | `/kb-eod` prompt, eod-instructions                             |
+| Writing an EOD summary                          | `/kb-eod` prompt                                               |
 
 
 ---

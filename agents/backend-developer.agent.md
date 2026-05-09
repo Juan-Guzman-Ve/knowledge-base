@@ -1,11 +1,13 @@
 ---
 documentType: 'agent'
+id: 'backend-developer'
 owner: 'knowledge-base'
 phase: 'n/a'
 appliesTo: 'all'
 canonical: 'true'
 version: '1.0'
 supersedes: 'none'
+tags: [backend, csharp, dotnet, sql, agent]
 ---
 # Agent — Backend Developer
 

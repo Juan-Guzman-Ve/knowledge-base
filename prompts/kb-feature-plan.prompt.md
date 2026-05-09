@@ -2,12 +2,14 @@
 agent: 'agent'
 description: 'Phase 2 — Draft plan.md from the approved spec'
 documentType: 'prompt'
+id: 'kb-feature-plan'
 owner: 'knowledge-base'
 phase: 'n/a'
 appliesTo: 'all'
 canonical: 'true'
 version: '1.0'
 supersedes: 'none'
+tags: [feature, plan, architecture, design]
 ---
 
 You are executing **Phase 2 — Plan** of the Feature Development Workflow. Load the workflow definition and relevant instruction files into your context now:
@@ -25,7 +27,7 @@ Follow each step below in order. Do not write any file before receiving explicit
 
 ## Step 1 — Locate the feature folder
 
-Use the [[find-feature-folder.skill|Find Feature Folder]] skill in **Mode B** to resolve the feature folder path. Do not run any git commands — the script handles branch resolution internally.
+Use the [[find-feature-folder.skill|Find Feature Folder]] skill in **Mode B** to resolve the feature folder path.
 
 Also read `copilot-instructions.md` to extract the **Feature Folder** root and the **Stack** section needed by the skill.
 

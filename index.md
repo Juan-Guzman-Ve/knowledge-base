@@ -1,11 +1,13 @@
 ---
 documentType: 'index'
+id: 'knowledge-base-index'
 owner: 'knowledge-base'
 phase: 'n/a'
 appliesTo: 'all'
 canonical: 'true'
 version: '1.0'
 supersedes: 'none'
+tags: [index, knowledge-base, entry-point]
 ---
 # Knowledge Base
 
@@ -61,7 +63,6 @@ Rules and conventions that apply to all agents across all tasks. Consult the ins
 | [[load-feature          | Load Feature]]          | How to locate, load, and summarize an existing feature for resumption |
 | [[spec-writing          | Spec Writing]]          | Template and rules for writing `spec.md`                              |
 | [[context-compression   | Context Compression]]   | When and how to compress working context into `context/latest.md`     |
-| [[eod-instructions      | EOD Instructions]]      | How to produce an end-of-day progress summary                         |
 | [[document-governance   | Document Governance]]   | Authority model, metadata, link style, and consistency conventions    |
 
 ---
@@ -117,16 +118,6 @@ Scoped instruction files for executing specific recurring tasks. Each skill defi
 
 ---
 
-## Guides
-
-Human-facing documentation. These files are not loaded by agents — they are one-time reference material for developers setting up their environment.
-
-| Guide | Purpose |
-|---|---|
-| [[guides/developer-environment-setup|Developer Environment Setup]] | One-time machine setup — install into user profile and register VS Code locations |
-
----
-
 ## Tooling
 
 | Script | Purpose |
@@ -146,7 +137,7 @@ Human-facing documentation. These files are not loaded by agents — they are on
 
 | Situation                     | Go to                                                                                               |
 | ----------------------------- | --------------------------------------------------------------------------------------------------- |
-| Setting up a new machine      | [[guides/developer-environment-setup|Developer Environment Setup]]                                 |
+| Setting up a new machine      | [[docs/installation-flows|Installation Flows]]                                                     |
 | Entering a repo with no setup | `/kb-bootstrap-repo` → [[init-workflow|Init Workflow]]                                                |
 | Resuming an existing feature  | `/kb-feature-load` → [[load-feature|Load Feature]]                                          |
 | Starting a new feature        | `/kb-feature-start` → [[feature-workflow|Feature Workflow]] → [[agents/index|Agent Roster]] |

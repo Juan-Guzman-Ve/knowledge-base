@@ -1,11 +1,13 @@
 ---
-documentType: 'note'
+documentType: 'instruction'
+id: 'document-governance'
 owner: 'knowledge-base'
 phase: 'n/a'
 appliesTo: 'all'
 canonical: 'true'
 version: '1.0'
 supersedes: 'none'
+tags: [governance, metadata, naming, frontmatter]
 ---
 # Document Governance
 
@@ -27,15 +29,43 @@ When content overlaps, apply this authority order:
 
 Every markdown document must include frontmatter metadata with these keys:
 
-- `documentType`
-- `owner`
-- `phase`
-- `appliesTo`
-- `canonical`
-- `version`
-- `supersedes`
+| Field | Rule |
+|---|---|
+| `documentType` | `instruction` \| `agent` \| `prompt` \| `skill` \| `index` \| `guide` \| `note` |
+| `id` | Kebab-case slug derived from the filename stem. Must be unique across the KB. For `index.md` files use `{folder}-index`. For skill/prompt/agent files strip the type suffix (e.g. `get-azure-work-item.skill.md` → `get-azure-work-item`). |
+| `owner` | `knowledge-base` for all KB-owned files |
+| `phase` | `n/a` unless the file belongs to a specific feature phase |
+| `appliesTo` | `all` unless scoped to a stack or role |
+| `canonical` | `true` for authoritative files |
+| `version` | Semantic version string |
+| `supersedes` | `none`, or the `id` of the file this replaces |
+| `tags` | YAML list of 2–5 lowercase intent-focused keywords. Drives fuzzy search. Prefer `commits` over `git-conventions`. Index files must include `index` plus the folder name. |
 
-Use values that are concise and searchable.
+Use this decision table to choose the right `documentType`:
+
+| Condition | Decision |
+|---|---|
+| One consumer, short content, purely operational | Consolidate into the prompt |
+| Multiple consumers OR large content OR cross-referenced by other instructions | Keep in `instructions/` |
+| Rules agents need independently of any prompt (code reviews, delegation briefs) | Always keep in `instructions/` |
+
+Instructions loaded independently by agents — regardless of which prompt triggered them — must always live in `instructions/`. This applies to: `coding-style`, `design-patterns`, `git-conventions`, `agent-prompting`, `principles`.
+
+### Complete frontmatter reference
+
+```yaml
+---
+documentType: 'instruction'
+id: 'coding-style'
+owner: 'knowledge-base'
+phase: 'n/a'
+appliesTo: 'all'
+canonical: 'true'
+version: '1.0'
+supersedes: 'none'
+tags: [naming, functions, generics]
+---
+```
 
 ---
 
@@ -46,6 +76,16 @@ Prompts should be orchestration-first:
 - Keep complete policy and hard constraints in `instructions/`
 - In prompts, reference the relevant instruction and section instead of duplicating full rule text
 - Duplicate only short operational reminders required for execution flow
+
+Use this decision table when choosing whether to keep content in `instructions/` or consolidate it into a prompt:
+
+| Condition | Decision |
+|---|---|
+| One consumer, short content, purely operational | Consolidate into the prompt |
+| Multiple consumers OR large content OR cross-referenced by other instructions | Keep in `instructions/` |
+| Rules agents need independently of any prompt (code reviews, delegation briefs) | Always keep in `instructions/` |
+
+Instructions loaded independently by agents — regardless of which prompt triggered them — must always live in `instructions/`. This applies to: `coding-style`, `design-patterns`, `git-conventions`, `agent-prompting`, `principles`.
 
 ---
 

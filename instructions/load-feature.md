@@ -1,11 +1,13 @@
 ---
 documentType: 'instruction'
+id: 'load-feature'
 owner: 'knowledge-base'
 phase: 'n/a'
 appliesTo: 'all'
 canonical: 'true'
 version: '1.0'
 supersedes: 'none'
+tags: [feature, resume, load, context]
 ---
 
 # Load Feature Instruction

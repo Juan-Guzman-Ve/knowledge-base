@@ -1,11 +1,13 @@
 ---
 documentType: 'skill'
+id: 'new-feature-branch'
 owner: 'knowledge-base'
 phase: 'n/a'
 appliesTo: 'all'
 canonical: 'true'
 version: '1.0'
 supersedes: 'none'
+tags: [git, branch, feature, main]
 ---
 # Skill — New Feature Branch
 

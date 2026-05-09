@@ -1,11 +1,13 @@
 ---
 documentType: 'instruction'
+id: 'feature-workflow'
 owner: 'knowledge-base'
 phase: 'n/a'
 appliesTo: 'all'
 canonical: 'true'
 version: '1.0'
 supersedes: 'none'
+tags: [feature, workflow, spec, plan, tasks, implementation]
 ---
 
 # Feature Development Workflow
@@ -111,17 +113,9 @@ Anything you're unsure about that you want the agent to help clarify during the 
 
 ## Phase 1 — Spec
 
-**File:** `spec.md`
-**Goal:** Define the **what** and the **why**. No technical decisions yet.
-**Rules:** All spec drafts must follow `spec-writing.md` — acceptance criteria quality and the readiness checklist.
-
-The spec captures the feature from a product/behavior perspective:
-- What is the feature about?
-- What problem does it solve?
-- What is the main happy path?
-- What are the key test scenarios (behavior-level, not implementation-level)?
-
-If the agent has technical questions that would affect the spec, it lists them at the bottom of `spec.md`. The human answers them inline and resubmits for approval, or corrects the spec directly. The spec is not approved until all questions are resolved.
+**File:** `spec.md` | **Prompt:** `/kb-feature-spec` | **Agent:** Product Owner
+**Goal:** Define the **what** and the **why** — behavior only, no technical details.
+**Rules:** All spec drafts must follow [[spec-writing]] — acceptance criteria quality and the readiness checklist.
 
 ### spec.md Template
 
@@ -158,24 +152,15 @@ Every scenario must be Observable, Testable, Specific, and Traceable (see spec-w
 Anything explicitly excluded from this feature.
 ```
 
-**Approval gate:** Human reviews `spec.md`. If the agent listed open questions, the human answers them inline and the agent revises before resubmitting. Approval is only given when the spec is complete and all questions are resolved.
+**Approval gate:** Human reviews and approves. All open questions must be resolved. Agent revises and resubmits if rejected.
 
 ---
 
 ## Phase 2 — Plan
 
-**File:** `plan.md`
+**File:** `plan.md` | **Prompt:** `/kb-feature-plan` | **Agent:** Software Engineer
 **Goal:** Define the **how** — architecture, stack decisions, and design for this feature.
-
-Based on the approved spec and any clarifications, the agent produces the technical plan. This is where patterns, layers, tools, and design decisions are made explicit.
-
-The agent must:
-- Reference relevant instruction files (`design-patterns.md`, `coding-style.md`, etc.)
-- Follow the repo's `copilot-instructions.md` for stack and structural conventions
-- Propose only what is needed for this feature (YAGNI)
-
-
-
+**Rules:** Apply [[design-patterns]] only where they solve a concrete, existing problem. Follow `copilot-instructions.md` for stack conventions. No speculative dependencies (YAGNI).
 
 ### plan.md Template
 
@@ -188,16 +173,125 @@ The agent must:
 ---
 
 ## Stack & Tools
-Languages, frameworks, libraries, and external services involved in this feature.
 
 | Concern | Tool / Approach |
 |---|---|
 | ... | ... |
 
 ## Architecture & Design
-Description of the design — layers involved, patterns applied, data flow.
+Layers involved, patterns applied, data flow. Reference [[design-patterns]] where applicable.
 
-Reference relevant patterns from  [[design-patterns]] where applicable.
+## Components / Modules
+
+| Component | Responsibility | New / Modified |
+|---|---|---|
+| ... | ... | ... |
+
+## Data Design *(omit if no schema changes)*
+New entities, schema changes, or data contracts.
+
+## External Dependencies *(omit if none)*
+APIs or services not already in the stack.
+
+## Risks & Trade-offs
+Known complexity, unknowns, or design choices that carry risk.
+```
+
+**Approval gate:** Human reviews and approves. Staff Engineer reviews before human gate. Agent revises and resubmits if rejected.
+
+---
+
+## Phase 3 — Tasks
+
+**File:** `tasks.md` | **Prompt:** `/kb-feature-tasks` | **Agent:** Software Engineer
+**Goal:** Break the approved plan into self-contained, independently completable tasks with test cases defined upfront.
+**Rules:** Every task must have test cases in Given/When/Then format per [[testing-strategy]]. Test cases are defined before implementation begins — not after.
+
+### tasks.md Template
+
+```markdown
+# Tasks — {Feature Name}
+
+**Ticket:** {BACKLOG_TICKET_NUMBER}
+**Status:** Draft | Approved | In Progress
+
+---
+
+## Task List
+
+| # | Task | Agent | Status | Comment |
+|---|---|---|---|---|
+| 1 | {Task name} | backend / frontend | not started | |
+
+---
+
+## Task Detail
+
+### Task 1 — {Task Name}
+
+**What**
+Precise description of what this task delivers.
+
+**Test Cases**
+
+| # | Scenario | Given | When | Then | Type |
+|---|---|---|---|---|---|
+| 1 | {scenario name} | {context} | {action} | {outcome} | unit / integration / e2e |
+```
+
+**Approval gate:** Human reviews and approves. QA Engineer reviews test cases before human gate.
+
+---
+
+## Phase 4 — Implementation
+
+**File:** `implementation.md` | **Prompt:** `/kb-feature-implement` | **Agent:** Backend / Frontend Developer
+**Goal:** Execute approved tasks, write tests, and produce an implementation record.
+**Rules:** Follow [[coding-style]], [[principles]], and the patterns defined in `plan.md`. Write tests before marking a task complete. Stop and escalate on any unexpected behavior.
+
+### implementation.md Template
+
+```markdown
+# Implementation — {Feature Name}
+
+**Ticket:** {BACKLOG_TICKET_NUMBER}
+**Status:** In Progress | Completed
+
+---
+
+## Execution Log
+
+| Task | Status | Notes |
+|---|---|---|
+| Task 1 — {name} | completed / blocked | |
+
+---
+
+## Deviations
+Any case where implementation differed from `plan.md` and why. Write "None" if none.
+
+---
+
+## Open Questions / Follow-up
+Anything that came up requiring future attention. Write "None" if none.
+
+---
+
+## Final Status
+Summary of what was delivered and confirmation that all test cases in `tasks.md` are passing.
+```
+
+**Approval gate:** Human reviews `implementation.md`. Staff Engineer performs code review before human gate.
+
+---
+
+*Last updated: 2026-05-09*
+
+
+---
+
+*Change reason: 2026-05-09 trimmed phase narrative; completed missing Phase 3 and Phase 4 templates*
+*Impacted files: feature-workflow.md*
 
 ### Components / Modules
 List the new or modified components and their responsibilities.

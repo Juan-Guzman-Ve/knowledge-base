@@ -6,12 +6,14 @@ inputs:
     description: 'Feature name (e.g. user-authentication) or feature code (e.g. AB#1234 or just 1234)'
     type: promptString
 documentType: 'prompt'
+id: 'kb-feature-load'
 owner: 'knowledge-base'
 phase: 'n/a'
 appliesTo: 'all'
 canonical: 'true'
 version: '1.0'
 supersedes: 'none'
+tags: [feature, load, resume, context]
 ---
 
 You are loading an existing feature. Load the feature-loading instruction into your context now:

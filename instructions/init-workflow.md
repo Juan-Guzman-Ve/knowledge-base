@@ -1,11 +1,13 @@
 ---
 documentType: 'note'
+id: 'init-workflow'
 owner: 'knowledge-base'
 phase: 'n/a'
 appliesTo: 'all'
 canonical: 'true'
 version: '1.0'
 supersedes: 'none'
+tags: [init, bootstrap, copilot-instructions, setup]
 ---
 # Repository Init Workflow
 
@@ -24,7 +26,7 @@ Run this workflow by typing `/kb-bootstrap-repo` in VS Code Copilot Chat. The pr
 
 Before running this workflow, the developer must have completed the one-time machine setup:
 
-→ [[guides/developer-environment-setup|Developer Environment Setup]]
+→ [[docs/installation-flows|Installation Flows]]
 
 This ensures shared agents are available in VS Code before the workspace file exists.
 

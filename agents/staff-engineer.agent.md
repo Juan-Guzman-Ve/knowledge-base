@@ -1,11 +1,13 @@
 ---
 documentType: 'agent'
+id: 'staff-engineer'
 owner: 'knowledge-base'
 phase: 'n/a'
 appliesTo: 'all'
 canonical: 'true'
 version: '1.0'
 supersedes: 'none'
+tags: [staff-engineer, architecture, review, agent]
 ---
 # Agent — Staff Engineer
 

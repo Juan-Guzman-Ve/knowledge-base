@@ -1,11 +1,13 @@
 ---
 documentType: 'agent'
+id: 'qa-engineer'
 owner: 'knowledge-base'
 phase: 'n/a'
 appliesTo: 'all'
 canonical: 'true'
 version: '1.0'
 supersedes: 'none'
+tags: [qa, testing, e2e, validation, agent]
 ---
 # Agent — QA Engineer
 

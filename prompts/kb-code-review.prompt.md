@@ -2,12 +2,14 @@
 agent: 'agent'
 description: 'Staff Engineer code review — evaluate implementation against coding standards, design patterns, and software principles'
 documentType: 'prompt'
+id: 'kb-code-review'
 owner: 'knowledge-base'
 phase: 'n/a'
 appliesTo: 'all'
 canonical: 'true'
 version: '1.0'
 supersedes: 'none'
+tags: [code-review, review, quality]
 ---
 
 You are performing a code review as the Staff Engineer. Load your persona and all review reference files into your context now:
@@ -23,7 +25,7 @@ Follow each step below in order.
 
 ## Step 1 — Load the feature context
 
-Use the [[find-feature-folder.skill|Find Feature Folder]] skill in **Mode B** to resolve the feature folder path. Do not run any git commands — the script handles branch resolution internally.
+Use the [[find-feature-folder.skill|Find Feature Folder]] skill in **Mode B** to resolve the feature folder path.
 
 Also read `copilot-instructions.md` to extract the **Feature Folder** root and any **Repo-Specific Conventions**.
 

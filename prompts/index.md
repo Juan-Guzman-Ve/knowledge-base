@@ -1,11 +1,13 @@
 ---
 documentType: 'index'
+id: 'prompts-index'
 owner: 'knowledge-base'
 phase: 'n/a'
 appliesTo: 'all'
 canonical: 'true'
 version: '1.0'
 supersedes: 'none'
+tags: [prompts, index, commands]
 ---
 # Prompts Index
 
@@ -119,12 +121,10 @@ Staff Engineer code review of the current feature implementation. Evaluates all 
 
 ### [[kb-eod.prompt|/kb-eod]]
 
-Generates an end-of-day progress summary for the current session following `eod-instructions.md`. Output is plain text with a `[eod]` tag and a bullet list — no markdown — ready to paste directly into an Azure DevOps discussion item.
+Generates an end-of-day progress summary for the current session. Output is plain text with a `[eod]` tag and a bullet list — no markdown — ready to paste directly into an Azure DevOps discussion item.
 
 **When to use:** End of any work session.
 **Inputs:** None — summarizes work done in the current session.
-**Reference:** [[eod-instructions|EOD Summary Instructions]]
-
 ---
 
-*Last updated: 2026-05-04*
+*Last updated: 2026-05-09*

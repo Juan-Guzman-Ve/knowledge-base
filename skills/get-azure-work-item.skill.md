@@ -1,11 +1,13 @@
 ---
 documentType: 'skill'
+id: 'get-azure-work-item'
 owner: 'knowledge-base'
 phase: 'n/a'
 appliesTo: 'all'
 canonical: 'true'
 version: '1.0'
 supersedes: 'none'
+tags: [azure, devops, work-item, ticket, backlog]
 ---
 # Skill — Get Azure Work Item
 

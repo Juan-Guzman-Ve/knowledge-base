@@ -1,11 +1,13 @@
 ---
 documentType: 'instruction'
+id: 'coding-style'
 owner: 'knowledge-base'
 phase: 'n/a'
 appliesTo: 'all'
 canonical: 'true'
 version: '1.0'
 supersedes: 'none'
+tags: [naming, functions, generics, error-handling, typescript, csharp]
 ---
 # Coding Style
 

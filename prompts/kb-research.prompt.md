@@ -9,12 +9,14 @@ inputs:
     description: 'Tech stack and version context (e.g. ".NET 8, Oracle 19c, Dapper")'
     type: promptString
 documentType: 'prompt'
+id: 'kb-research'
 owner: 'knowledge-base'
 phase: 'n/a'
 appliesTo: 'all'
 canonical: 'true'
 version: '1.0'
 supersedes: 'none'
+tags: [research, investigation, subagents]
 ---
 
 You are conducting a technical research task. Load the research instructions into your context now:

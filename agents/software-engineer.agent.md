@@ -1,11 +1,13 @@
 ---
 documentType: 'agent'
+id: 'software-engineer'
 owner: 'knowledge-base'
 phase: 'n/a'
 appliesTo: 'all'
 canonical: 'true'
 version: '1.0'
 supersedes: 'none'
+tags: [software-engineer, planning, tasks, agent]
 ---
 # Agent — Software Engineer
 

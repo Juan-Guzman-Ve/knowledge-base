@@ -140,6 +140,26 @@ foreach ($file in $mdFiles) {
     }
 }
 
+# Rule 6: Every file must have an 'id' field in frontmatter.
+foreach ($file in $mdFiles) {
+    $text = Get-FileText -Path $file.FullName
+    if ($text -match "^---") {
+        if ($text -notmatch "\nid:") {
+            Add-Error("Missing 'id' in frontmatter: $($file.FullName)")
+        }
+    }
+}
+
+# Rule 7: Every file must have a 'tags' field in frontmatter.
+foreach ($file in $mdFiles) {
+    $text = Get-FileText -Path $file.FullName
+    if ($text -match "^---") {
+        if ($text -notmatch "\ntags:") {
+            Add-Error("Missing 'tags' in frontmatter: $($file.FullName)")
+        }
+    }
+}
+
 if ($errors.Count -gt 0) {
     Write-Host "Validation failed with $($errors.Count) issue(s):" -ForegroundColor Red
     $errors | ForEach-Object { Write-Host " - $_" -ForegroundColor Red }

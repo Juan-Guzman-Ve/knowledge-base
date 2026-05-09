@@ -6,12 +6,14 @@ inputs:
     description: 'Azure DevOps backlog item number (e.g. 1234)'
     type: promptString
 documentType: 'prompt'
+id: 'kb-feature-start'
 owner: 'knowledge-base'
 phase: 'n/a'
 appliesTo: 'all'
 canonical: 'true'
 version: '1.0'
 supersedes: 'none'
+tags: [feature, start, branch, scaffold]
 ---
 
 You are starting a new feature using the Feature Development Workflow. Load it and the required skills into your context now:

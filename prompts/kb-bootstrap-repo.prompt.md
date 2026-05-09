@@ -2,12 +2,14 @@
 agent: 'agent'
 description: 'Initialize a repository — scan codebase, confirm stack, generate copilot-instructions.md (and optional .code-workspace)'
 documentType: 'prompt'
+id: 'kb-bootstrap-repo'
 owner: 'knowledge-base'
 phase: 'n/a'
 appliesTo: 'all'
 canonical: 'true'
 version: '1.0'
 supersedes: 'none'
+tags: [bootstrap, init, repo, copilot-instructions]
 ---
 
 You are executing the **Repository Init Workflow**. Load the full workflow definition into your context now — it is the authoritative source for templates, rules, and hard constraints:

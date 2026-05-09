@@ -1,11 +1,13 @@
 ---
 documentType: 'agent'
+id: 'product-owner'
 owner: 'knowledge-base'
 phase: 'n/a'
 appliesTo: 'all'
 canonical: 'true'
 version: '1.0'
 supersedes: 'none'
+tags: [product-owner, spec, requirements, agent]
 ---
 # Agent — Product Owner
 

@@ -1,11 +1,13 @@
 ---
 documentType: 'skill'
+id: 'skills-index'
 owner: 'knowledge-base'
 phase: 'n/a'
 appliesTo: 'all'
 canonical: 'true'
 version: '1.0'
 supersedes: 'none'
+tags: [skills, index]
 ---
 # Skills Index
 

@@ -1,11 +1,13 @@
 ---
 documentType: 'note'
+id: 'context-compression'
 owner: 'knowledge-base'
 phase: 'n/a'
 appliesTo: 'all'
 canonical: 'true'
 version: '1.0'
 supersedes: 'none'
+tags: [context, compression, save, session]
 ---
 # Context Compression
 

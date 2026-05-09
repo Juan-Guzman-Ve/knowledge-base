@@ -1,11 +1,13 @@
 ---
 documentType: 'instruction'
+id: 'agent-prompting'
 owner: 'knowledge-base'
 phase: 'n/a'
 appliesTo: 'all'
 canonical: 'true'
 version: '1.0'
 supersedes: 'none'
+tags: [delegation, subagents, task-brief, prompting]
 ---
 # Agent Prompting
 

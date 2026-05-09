@@ -1,11 +1,13 @@
 ---
 documentType: 'index'
+id: 'routing'
 owner: 'knowledge-base'
 phase: 'n/a'
 appliesTo: 'all'
 canonical: 'true'
 version: '1.0'
 supersedes: 'none'
+tags: [routing, navigation, quick-reference]
 ---
 # Routing
 
@@ -22,7 +24,7 @@ Use this page to find the exact file to open for a given intent.
 | Resume an existing feature | [[instructions/load-feature|Load Feature Instruction]] | [[prompts/kb-feature-load.prompt|/kb-feature-load]] |
 | Compress working context | [[instructions/context-compression|Context Compression]] | [[prompts/kb-feature-context-save.prompt|/kb-feature-context-save]] |
 | Run technical research | [[instructions/research-instructions|Research Instructions]] | [[prompts/kb-research.prompt|/kb-research]] |
-| End-of-day summary | [[instructions/eod-instructions|EOD Summary Instructions]] | [[prompts/kb-eod.prompt|/kb-eod]] |
+| End-of-day summary | n/a | [[prompts/kb-eod.prompt|/kb-eod]] |
 | Clarify coding rules | [[instructions/coding-style|Coding Style]] | [[instructions/principles|Software Principles]] |
 | Clarify branch/commit/PR rules | [[instructions/git-conventions|Git Conventions]] | n/a |
 | Clarify role ownership | [[agents/index|Agent Roster]] | specific agent file |

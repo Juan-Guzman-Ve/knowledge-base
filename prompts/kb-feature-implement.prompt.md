@@ -2,6 +2,7 @@
 agent: 'agent'
 description: 'Phase 4 — Execute approved tasks and produce implementation.md'
 documentType: 'prompt'
+id: 'kb-feature-implement'
 owner: 'knowledge-base'
 phase: 'n/a'
 appliesTo: 'all'
@@ -15,6 +16,7 @@ inputs:
     options:
       - backend
       - frontend
+tags: [feature, implementation, coding]
 ---
 You are executing **Phase 4 — Implementation** of the Feature Development Workflow. Load the workflow definition and all implementation instruction files into your context now:
 
@@ -45,7 +47,7 @@ Confirm to the human: *"I will delegate implementation tasks to the ${input:impl
 
 ## Step 1 — Locate the feature folder
 
-Use the [[find-feature-folder.skill|Find Feature Folder]] skill in **Mode B** to resolve the feature folder path. Do not run any git commands — the script handles branch resolution internally.
+Use the [[find-feature-folder.skill|Find Feature Folder]] skill in **Mode B** to resolve the feature folder path.
 
 Also read `copilot-instructions.md` to extract the **Feature Folder** root, **Stack**, and any **Repo-Specific Conventions** needed by the skill.
 
