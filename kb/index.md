@@ -92,16 +92,17 @@ Executable slash commands for VS Code Copilot Chat. Type the command directly in
 
 | Command | What it does |
 | --- | --- |
-| `/kb-research`        | Research a technical topic using parallel subagents                         |
-| `/kb-feature-context-save`| Compress and save feature context to `context/latest.md`                    |
-| `/kb-feature-load`   | Resume an existing feature — locate folder, load all documents, present status summary |
-| `/kb-feature-start`  | Start a new feature — create branch, scaffold feature folder and `proposal.md` |
-| `/kb-bootstrap-repo`  | Initialize a repository — scan, confirm stack, generate `copilot-instructions.md` and optional `.code-workspace` |
-| `/kb-feature-spec`      | Draft `spec.md` from the approved `proposal.md`                             |
-| `/kb-feature-plan`      | Draft `plan.md` from the approved `spec.md`                                 |
-| `/kb-feature-tasks`     | Break the approved `plan.md` into `tasks.md` with test cases                |
-| `/kb-feature-implement`       | Execute approved tasks and produce `implementation.md`                      |
-| `/kb-eod`             | Generate an end-of-day progress summary for the current session             |
+| [[prompts/kb-research.prompt|/kb-research]] | Research a technical topic using parallel subagents |
+| [[prompts/kb-feature-context-save.prompt|/kb-feature-context-save]] | Compress and save feature context to `context/latest.md` |
+| [[prompts/kb-feature-load.prompt|/kb-feature-load]] | Resume an existing feature — locate folder, load all documents, present status summary |
+| [[prompts/kb-feature-start.prompt|/kb-feature-start]] | Start a new feature — create branch, scaffold feature folder and `proposal.md` |
+| [[prompts/kb-bootstrap-repo.prompt|/kb-bootstrap-repo]] | Initialize a repository — scan, confirm stack, generate `copilot-instructions.md` and optional `.code-workspace` |
+| [[prompts/kb-feature-spec.prompt|/kb-feature-spec]] | Draft `spec.md` from the approved `proposal.md` |
+| [[prompts/kb-feature-plan.prompt|/kb-feature-plan]] | Draft `plan.md` from the approved `spec.md` |
+| [[prompts/kb-feature-tasks.prompt|/kb-feature-tasks]] | Break the approved `plan.md` into `tasks.md` with test cases |
+| [[prompts/kb-feature-implement.prompt|/kb-feature-implement]] | Execute approved tasks and produce `implementation.md` |
+| [[prompts/kb-code-review.prompt|/kb-code-review]] | Staff Engineer code review of the current feature implementation |
+| [[prompts/kb-eod.prompt|/kb-eod]] | Generate an end-of-day progress summary for the current session |
 
 ---
 
@@ -115,6 +116,7 @@ Scoped instruction files for executing specific recurring tasks. Each skill defi
 |---|---|
 | [[skills/get-azure-work-item.skill|Get Azure Work Item]] | Retrieve a backlog ticket by ID or title and present it in a standard format |
 | [[skills/new-feature-branch.skill|New Feature Branch]] | Create a feature branch from `main` — confirms name, pulls latest, checks out new branch |
+| [[skills/find-feature-folder.skill|Find Feature Folder]] | Locate a feature folder by ticket code or name fragment using `copilot-instructions.md` |
 
 ---
 
@@ -125,8 +127,8 @@ Scoped instruction files for executing specific recurring tasks. Each skill defi
 | `tools/validate-knowledge-base.ps1` | Validates naming drift, include directives, link targets, ownership contradictions, and key term typos |
 | `tools/sync-skills.ps1` | Syncs exported skill copies from canonical files in `skills/` |
 | `tools/task-alias.ps1` | Runs `validate-all`, `sync-all`, or `all` from a single command |
-| `build/install-knowledge-base.ps1` | Installs this knowledge base into `~/.copilot` |
-| `build/install-knowledge-base-from-nuget.ps1` | Downloads package from NuGet and installs into `~/.copilot` |
+| `build/install-knowledge-base.ps1` | Installs this knowledge base into `~/.lore` |
+| `build/install-knowledge-base-from-nuget.ps1` | Downloads package from NuGet and installs into `~/.lore` |
 | `build/uninstall-knowledge-base.ps1` | Removes installed knowledge base from user profile |
 | `build/pack-nuget.ps1` | Builds NuGet package from `knowledge-base.nuspec` |
 | `tools/new-feature-branch.ps1` | Script used by the New Feature Branch skill — not invoked directly by agents |

@@ -51,9 +51,9 @@ It should contain:
 
 ## The Role of `{repo-name}.code-workspace`
 
-When the knowledge base is installed to `~/.copilot` and registered in VS Code user settings, a `.code-workspace` file is **optional**.
+A `.code-workspace` file is **not needed for knowledge base integration** — the `lore` MCP server is registered globally in VS Code user settings and works in every repository without any workspace configuration.
 
-Use a `.code-workspace` file only when the repository needs extra shared folders or repo-specific VS Code settings.
+Use a `.code-workspace` file only when the repository needs repo-specific VS Code settings unrelated to the knowledge base.
 
 - Optional output of the **init workflow** (`init-workflow.md`)
 - Stored at the repository root (or alongside it)

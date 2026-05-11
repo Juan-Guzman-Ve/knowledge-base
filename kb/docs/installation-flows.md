@@ -23,11 +23,11 @@ What happens:
 1. Script validates `nuget.exe` availability.
 2. Package is downloaded under `.tmp/knowledge-base-nuget`.
 3. Script invokes `build/install-from-nupkg.ps1` from inside the extracted package.
-4. Content is copied into `~/.copilot`.
+4. Content is copied into `~/.lore`.
 5. VS Code user settings are updated automatically with:
-   - `~/.copilot/agents`
-   - `~/.copilot/instructions`
-   - `~/.copilot/prompts`
+   - `~/.lore/agents`
+   - `~/.lore/instructions`
+   - `~/.lore/prompts`
 
 ## Flow 2: Contributor Install from Local Source
 
@@ -41,7 +41,7 @@ pwsh -NoProfile -File ./build/install-knowledge-base.ps1 -Force
 
 What happens:
 
-1. Script copies source folders from this repo into `~/.copilot`.
+1. Script copies source folders from this repo into `~/.lore`.
 2. VS Code user settings are updated automatically.
 
 ## Flow 3: Install from Local .nupkg (Not Published Yet)
@@ -64,21 +64,21 @@ pwsh -NoProfile -File ./build/install-knowledge-base-from-nuget.ps1 -PackageId "
 
 Check these paths exist:
 
-- `~/.copilot/agents`
-- `~/.copilot/instructions`
-- `~/.copilot/prompts`
+- `~/.lore/agents`
+- `~/.lore/instructions`
+- `~/.lore/prompts`
 
 Check VS Code user settings (`%APPDATA%\\Code\\User\\settings.json`) includes:
 
 ```json
 "chat.agentFilesLocations": {
-  "~/.copilot/agents": true
+  "~/.lore/agents": true
 },
 "chat.instructionsFilesLocations": {
-  "~/.copilot/instructions": true
+  "~/.lore/instructions": true
 },
 "chat.promptFilesLocations": {
-  "~/.copilot/prompts": true
+  "~/.lore/prompts": true
 }
 ```
 

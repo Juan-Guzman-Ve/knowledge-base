@@ -88,8 +88,6 @@ Present the Discovery Summary and ask the human to confirm or correct:
 | What is the tech stack? (confirm or correct detected stack) | Goes into the Stack section |
 | Where should the feature folder live? (confirm candidate or specify path) | Used by `feature-workflow.md` for all feature documents |
 | Are there any repo-specific conventions that override the global instructions? | Goes into the Repo-Specific Conventions section |
-| Is the shared knowledge base installed and registered from `~/.copilot` in VS Code user settings? | Confirms shared agents/instructions/prompts are globally discoverable |
-| Do you want a repo-specific `.code-workspace` file generated? | Optional output; used only for repo-local VS Code settings |
 | *(If submodules detected)* What does each submodule provide? What shared logic or contracts does this repo consume from them? | Goes into the Submodules section — critical context for agents writing code that touches shared logic |
 | *(Optional)* Are there any MCP database connections available for this repository? If yes, for each one provide: a connection name, the MCP server identifier, the database or schema it connects to, and what explorational purpose it serves. | Goes into the MCP Database Connections section — enables agents to query live data during research and explorational tasks scoped to this repo |
 
@@ -101,7 +99,7 @@ Present the Discovery Summary and ask the human to confirm or correct:
 
 **Goal:** Create `copilot-instructions.md` at the repository root, and optionally generate `.code-workspace` only if the human explicitly requests it.
 
-`copilot-instructions.md` is required. `.code-workspace` is optional because shared knowledge base resources are expected to be installed and registered globally from `~/.copilot`.
+`copilot-instructions.md` is required. No `.code-workspace` is needed for knowledge base integration — the `lore` MCP server is registered globally in VS Code user settings and is available in every repository automatically.
 
 ---
 
@@ -188,30 +186,15 @@ The following connections are available for explorational and research tasks. Us
 
 ---
 
-## Knowledge Base & Instructions
+## Knowledge Base
 
-This repository uses the shared knowledge base installed in the user profile:
+This repository uses the shared knowledge base exposed via the `lore` MCP server, which is registered globally in VS Code user settings. No local path configuration is needed.
 
-- `~/.copilot`
+Agents must use the MCP tools to look up instructions, agents, prompts, and skills:
 
-Ensure VS Code user settings include these locations:
-
-- `chat.agentFilesLocations` -> `~/.copilot/agents`
-- `chat.instructionsFilesLocations` -> `~/.copilot/instructions`
-- `chat.promptFilesLocations` -> `~/.copilot/prompts`
-
-All agents must read and follow the instructions there. Key files:
-
-| Instruction | Path |
-|---|---|
-| Instructions Index | `~/.copilot/instructions/index.md` |
-| Agent Roster | `~/.copilot/agents/index.md` |
-| Feature Workflow | `~/.copilot/instructions/feature-workflow.md` |
-| Git Conventions | `~/.copilot/instructions/git-conventions.md` |
-| Coding Style | `~/.copilot/instructions/coding-style.md` |
-| Principles | `~/.copilot/instructions/principles.md` |
-| Design Patterns | `~/.copilot/instructions/design-patterns.md` |
-| Testing Strategy | `~/.copilot/instructions/testing-strategy.md` |
+- `list_knowledge` — browse all available items
+- `search_knowledge` — find items by topic
+- `get_knowledge_item` — retrieve a specific document by id
 
 ---
 
@@ -227,25 +210,6 @@ All agents must read and follow the instructions there. Key files:
 
 ---
 
-### 3b — Optional `.code-workspace` Template
-
-Generate this only if the human asked for a workspace file.
-
-```json
-{
-  "folders": [
-    {
-      "name": "{repo-name}",
-      "path": "."
-    }
-  ]
-}
-```
-
-Use this file only for repo-local workspace settings. Shared knowledge base paths must stay in user settings.
-
----
-
 ## Phase 4 — Validate
 
 **Goal:** Confirm generated output is correct before any feature work begins.
@@ -258,12 +222,10 @@ Present the generated `copilot-instructions.md` (and `.code-workspace` only if r
 - [ ] Stack matches what is actually in use
 - [ ] Folder structure reflects the real repo layout
 - [ ] Feature folder path is confirmed and correct
-- [ ] Knowledge base references point to the correct location
+- [ ] Knowledge Base section references the `lore` MCP tools (not hardcoded file paths)
 - [ ] Repo-specific conventions are noted (or explicitly marked as none)
 - [ ] Submodules section present and accurate *(or explicitly omitted if no submodules)*
 - [ ] MCP Database Connections section present and accurate *(or explicitly omitted if none configured)*
-- [ ] VS Code user settings point to `~/.copilot/{agents,instructions,prompts}`
-- [ ] `.code-workspace` validated only if it was requested
 
 Once approved, both files are saved. The init workflow is complete.
 

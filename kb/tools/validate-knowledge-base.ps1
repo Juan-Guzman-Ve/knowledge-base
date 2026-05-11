@@ -2,7 +2,7 @@ param(
     [string]$Root = ""
 )
 
-$errors = New-Object System.Collections.Generic.List[string]
+$validationErrors = New-Object System.Collections.Generic.List[string]
 
 if ([string]::IsNullOrWhiteSpace($Root)) {
     $Root = Join-Path $PSScriptRoot '..'
@@ -37,7 +37,7 @@ function Get-FileText {
 }
 
 function Add-Error([string]$message) {
-    $errors.Add($message)
+    $validationErrors.Add($message)
 }
 
 if (!(Test-Path $resolvedRoot)) {
@@ -83,8 +83,8 @@ foreach ($file in $mdFiles) {
 $linkPattern = "(?<!!)\[\[([^\]|#]+)(?:#[^\]|]+)?(?:\|[^\]]+)?\]\]"
 foreach ($file in $mdFiles) {
     $text = Get-FileText -Path $file.FullName
-    $matches = [regex]::Matches($text, $linkPattern)
-    foreach ($m in $matches) {
+    $linkMatches = [regex]::Matches($text, $linkPattern)
+    foreach ($m in $linkMatches) {
         $targetRaw = $m.Groups[1].Value.Trim()
         $targetNorm = $targetRaw -replace "\\", "/"
 
@@ -140,29 +140,25 @@ foreach ($file in $mdFiles) {
     }
 }
 
-# Rule 6: Every file must have an 'id' field in frontmatter.
-foreach ($file in $mdFiles) {
-    $text = Get-FileText -Path $file.FullName
-    if ($text -match "^---") {
-        if ($text -notmatch "\nid:") {
-            Add-Error("Missing 'id' in frontmatter: $($file.FullName)")
+function Assert-FrontmatterField {
+    param(
+        [string]$FieldName,
+        [object[]]$Files
+    )
+    foreach ($file in $Files) {
+        $text = Get-FileText -Path $file.FullName
+        if ($text -match "^---" -and $text -notmatch "\n${FieldName}:") {
+            Add-Error("Missing '$FieldName' in frontmatter: $($file.FullName)")
         }
     }
 }
 
-# Rule 7: Every file must have a 'tags' field in frontmatter.
-foreach ($file in $mdFiles) {
-    $text = Get-FileText -Path $file.FullName
-    if ($text -match "^---") {
-        if ($text -notmatch "\ntags:") {
-            Add-Error("Missing 'tags' in frontmatter: $($file.FullName)")
-        }
-    }
-}
+Assert-FrontmatterField -FieldName 'id' -Files $mdFiles
+Assert-FrontmatterField -FieldName 'tags' -Files $mdFiles
 
-if ($errors.Count -gt 0) {
-    Write-Host "Validation failed with $($errors.Count) issue(s):" -ForegroundColor Red
-    $errors | ForEach-Object { Write-Host " - $_" -ForegroundColor Red }
+if ($validationErrors.Count -gt 0) {
+    Write-Host "Validation failed with $($validationErrors.Count) issue(s):" -ForegroundColor Red
+    $validationErrors | ForEach-Object { Write-Host " - $_" -ForegroundColor Red }
     exit 1
 }
 

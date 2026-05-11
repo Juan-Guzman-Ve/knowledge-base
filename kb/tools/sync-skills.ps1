@@ -1,5 +1,5 @@
 param(
-    [string]$Root = "knowledge-base"
+    [string]$Root = (Join-Path $PSScriptRoot '..')
 )
 
 $sourceDir = Join-Path $Root "skills"

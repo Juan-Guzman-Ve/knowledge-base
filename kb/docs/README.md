@@ -8,7 +8,7 @@ This folder contains operational documentation for installing and using the Know
 
 ## Quick Summary
 
-- Install target is `~/.copilot`.
+- Install target is `~/.lore`.
 - Installer updates VS Code user settings automatically.
 - Main settings keys:
   - `chat.agentFilesLocations`

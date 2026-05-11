@@ -1,0 +1,11 @@
+{
+  "servers": {
+    "lore": {
+      "type": "stdio",
+      "command": "${workspaceFolder}/mcp/output/Release/lore.exe",
+      "env": {
+        "LORE__KnowledgeBasePath": "${workspaceFolder}/kb"
+      }
+    }
+  }
+}

@@ -39,7 +39,7 @@ $code   = if ($isCode) { $Matches[2] } else { $null }
 
 $folders = Get-ChildItem -Path $Root -Directory
 
-$matches = if ($isCode) {
+$matchedFolders = if ($isCode) {
     # Match folders that end with -AB#{number}
     $folders | Where-Object { $_.Name -match "-AB#$code$" }
 } else {
@@ -47,7 +47,7 @@ $matches = if ($isCode) {
     $folders | Where-Object { $_.Name -match "^.*$FeatureIdentifier.*-AB#\d+$" }
 }
 
-$matchList = @($matches)
+$matchList = @($matchedFolders)
 
 if ($matchList.Count -eq 0) {
     Write-Host "NO_MATCH: No feature folder found matching '$FeatureIdentifier' in '$Root'"

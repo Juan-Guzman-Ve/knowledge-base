@@ -1,5 +1,5 @@
 param(
-    [string]$Destination = (Join-Path $HOME ".kb")
+    [string]$Destination = (Join-Path $HOME ".lore")
 )
 
 $ErrorActionPreference = 'Stop'
